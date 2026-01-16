@@ -1,0 +1,129 @@
+:root {
+  --sidebar-w: 250px;
+}
+
+body {
+  background: #f6f7fb;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: #111827;
+  color: #fff;
+}
+
+.sidebar .nav-link {
+  color: #cbd5e1;
+  display: block;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  margin-bottom: .25rem;
+  text-decoration: none;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+}
+
+.content {
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.img-thumb {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: .75rem;
+  border: 1px solid #e5e7eb;
+}
+
+/* ===== MODE CETAK (PRINT) + KOP SURAT ===== */
+@media print {
+
+  /* Sembunyikan SEMUA elemen */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Tampilkan hanya konten laporan */
+  .content,
+  .content * {
+    visibility: visible !important;
+  }
+
+  /* Posisi konten ke kiri atas */
+  .content {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  /* ===== KOP SURAT ===== */
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .kop-instansi {
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .kop-alamat {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .kop-line-1 {
+    border-top: 2px solid #000;
+    margin-top: 6px;
+  }
+
+  .kop-line-2 {
+    border-top: 1px solid #000;
+    margin-top: 2px;
+  }
+
+  .kop-judul {
+    margin-top: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .kop-sub {
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
